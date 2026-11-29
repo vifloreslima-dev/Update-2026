@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentários | História em Foco</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #171512;
+            color: #eee5d8;
+            font-family: Arial, sans-serif;
+        }
+        nav {
+            padding: 20px 7%;
+            background-color: #171512;
+            border-bottom: 1px solid #51402d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            color: #d2aa75;
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        nav div {
+            display: flex;
+            gap: 28px;
+        }
+        nav a {
+            color: #e7dfd2;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        nav a:hover,
+        nav a.atual {
+            color: #d2aa75;
+        }
+        .hero {
+            min-height: 440px;
+            background:
+                linear-gradient(90deg, rgba(15,13,11,0.95), rgba(15,13,11,0.5)),
+                linear-gradient(0deg, #171512, transparent),
+                url("nene.png");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 70px 9%;
+        }
+        .hero-conteudo {
+            max-width: 700px;
+        }
+        .hero small {
+            color: #d2aa75;
+            font-size: 12px;
+            letter-spacing: 4px;
+        }
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(40px, 6vw, 65px);
+            margin: 20px 0;
+        }
+        .hero p {
+            color: #d0c5b7;
+            line-height: 1.9;
+            max-width: 650px;
+        }
+        .titulo-secao {
+            padding: 50px 8% 15px;
+        }
+        .titulo-secao small {
+            color: #c49b69;
+            letter-spacing: 3px;
+            font-size: 11px;
+        }
+        .titulo-secao h2 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            margin-top: 12px;
+        }
+        .catalogo {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            padding: 30px 8% 70px;
+        }
+        .documentario {
+            display: flex;
+            flex-direction: column;
+            background-color: #24201a;
+            border: 1px solid #493b2b;
+            transition: 0.3s;
+            overflow: hidden;
+        }
+        .documentario:hover {
+            border-color: #c49b69;
+            transform: translateY(-5px);
+        }
+        .capa {
+            height: 260px;
+            position: relative;
+            overflow: hidden;
+        }
+        .capa img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(20%) brightness(0.75);
+            transition: 0.5s;
+        }
+        .documentario:hover .capa img {
+            transform: scale(1.05);
+            filter: sepia(0%) brightness(0.95);
+        }
+        .categoria {
+            position: absolute;
+            left: 18px;
+            top: 18px;
+            background-color: #b58a5d;
+            color: #171512;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            padding: 9px 12px;
+        }
+        .conteudo {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .ano {
+            color: #c49b69;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+        .conteudo h2 {
+            color: #eee5d8;
+            font-family: Georgia, serif;
+            font-size: 25px;
+            margin: 12px 0;
+        }
+        .conteudo p {
+            color: #bcb1a2;
+            font-size: 14px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .conteudo a {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 18px;
+            background-color: #a67a4f;
+            color: #171512;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .conteudo a:hover {
+            background-color: #e1c29a;
+        }
+        .importancia {
+            background-color: #24201a;
+            border-top: 1px solid #493b2b;
+            border-bottom: 1px solid #493b2b;
+            padding: 55px 10%;
+            text-align: center;
+        }
+        .importancia h2 {
+            color: #d2aa75;
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+        .importancia p {
+            color: #bcb1a2;
+            max-width: 850px;
+            margin: auto;
+            line-height: 1.9;
+        }
+        .voltar {
+            text-align: center;
+            padding: 45px 20px;
+        }
+        .voltar a {
+            display: inline-block;
+            padding: 14px 25px;
+            background-color: #a67a4f;
+            color: #171512;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .voltar a:hover {
+            background-color: #e1c29a;
+        }
+        footer {
+            background-color: #100f0d;
+            border-top: 1px solid #51402d;
+            text-align: center;
+            padding: 25px;
+            color: #938778;
+            font-size: 13px;
+        }
+        @media (max-width: 800px) {
+            .catalogo {
+                grid-template-columns: 1fr;
+                padding-left: 6%;
+                padding-right: 6%;
+            }
+        }
+        @media (max-width: 600px) {
+            nav {
+                justify-content: center;
+                gap: 18px;
+            }
+            nav div {
+                gap: 13px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav a {
+                font-size: 11px;
+            }
+            .hero {
+                min-height: 400px;
+                padding: 55px 7%;
+            }
+            .capa {
+                height: 220px;
+            }
+            .conteudo h2 {
+                font-size: 22px;
+            }
+        }
+.botao-google {
+    width: 100%;
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.botao-google a {
+    display: inline-block;
+    margin: 0 auto;
+    padding: 15px 25px;
+    background-color: #a67a4f;
+    color: #171512;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.botao-google a:hover {
+    background-color: #e1c29a;
+    transform: translateY(-3px);
+}
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">HISTÓRIA EM FOCO</div>
+        <div>
+            <a href="index.html">INÍCIO</a>
+            <a href="historia.html">GUERRAS</a>
+            <a href="documentarios.html" class="atual">DOCUMENTÁRIOS</a>
+        </div>
+    </nav>
+    <header class="hero">
+        <div class="hero-conteudo">
+            <small>ACERVO AUDIOVISUAL / COLEÇÃO 02</small>
+            <h1>Histórias através das imagens</h1>
+            <p>
+                Registros, testemunhos e produções que ajudam a reconstruir acontecimentos históricos. Conheça documentários sobre guerras e momentos    que transformaram a humanidade.
+            </p>
+        </div>
+    </header>
+    <section class="titulo-secao">
+        <small>CATÁLOGO HISTÓRICO</small>
+        <h2>Documentários em destaque</h2>
+    </section>
+    <main class="catalogo">
+        <section class="documentario">
+            <div class="capa">
+                <img src="popo.png"
+                     alt="Imagem ilustrativa da Primeira Guerra Mundial">
+                <span class="categoria">PRIMEIRA GUERRA</span>
+            </div>
+            <div class="conteudo">
+                <span class="ano">2018 | DOCUMENTÁRIO</span>
+                <h2>They Shall Not Grow Old</h2>
+                <p>
+                    Dirigido por Peter Jackson, o documentário apresenta imagens de arquivo da Primeira Guerra Mundial restauradas e colorizadas. A produção  também reúne relatos de soldados que participaram  do conflito, aproximando o público das experiências     daquele período.
+                </p>
+                <a href="https://www.youtube.com/results?search_query=They+Shall+Not+Grow+Old+documentary"
+                   target="_blank" rel="noopener noreferrer">
+                    CONHECER PRODUÇÃO →
+                </a>
+            </div>
+        </section>
+        <section class="documentario">
+            <div class="capa">
+                <img src="iii.png"
+                     alt="Imagem ilustrativa da Segunda Guerra Mundial">
+                <span class="categoria">SEGUNDA GUERRA</span>
+            </div>
+            <div class="conteudo">
+                <span class="ano">2009 | SÉRIE DOCUMENTAL</span>
+                <h2>Apocalypse: The Second World War</h2>
+                <p>
+                    Esta série documental apresenta a Segunda  Guerra Mundial por meio de imagens históricas restauradas. Aborda acontecimentos importantes,   batalhas, personagens e os impactos do conflito   em diferentes partes do mundo.
+                </p>
+                <a href="https://www.youtube.com/results?search_query=Apocalypse+The+Second+World+War+documentary"
+                   target="_blank" rel="noopener noreferrer">
+                    CONHECER PRODUÇÃO →
+                </a>
+            </div>
+        </section>
+        <section class="documentario">
+            <div class="capa">
+                <img src="the.png"
+                     alt="Imagem ilustrativa de conflitos da Guerra Fria">
+                <span class="categoria">GUERRA DO VIETNÃ</span>
+            </div>
+            <div class="conteudo">
+                <span class="ano">2017 | SÉRIE DOCUMENTAL</span>
+                <h2>The Vietnam War</h2>
+                <p>
+                    Produzida por Ken Burns e Lynn Novick, a série apresenta diferentes perspectivas sobre a Guerra do Vietnã. Reúne entrevistas, documentos   e relatos de pessoas que vivenciaram o conflito.
+                </p>
+                <a href="https://www.youtube.com/results?search_query=The+Vietnam+War+Ken+Burns+documentary"
+                   target="_blank" rel="noopener noreferrer">
+                    CONHECER PRODUÇÃO →
+                </a>
+            </div>
+        </section>
+        <section class="documentario">
+            <div class="capa">
+                <img src="the1.png"
+                     alt="Imagem ilustrativa de acontecimentos históricos">
+                <span class="categoria">HISTÓRIA POLÍTICA</span>
+            </div>
+            <div class="conteudo">
+                <span class="ano">2003 | DOCUMENTÁRIO</span>
+                <h2>The Fog of War</h2>
+                <p>
+                    O documentário apresenta uma entrevista com Robert McNamara, ex-secretário de Defesa dos Estados Unidos. Por meio de suas memórias,   aborda decisões políticas e militares  e acontecimentos importantes do século XX.
+                </p>
+                <a href="https://www.youtube.com/results?search_query=The+Fog+of+War+2003+documentary"
+                   target="_blank" rel="noopener noreferrer">
+                    CONHECER PRODUÇÃO →
+                </a>
+            </div>
+        </section>
+        <div class="botao-google">
+      <a href="https://www.netflix.com/br-en/browse/genre/6839"
+       target="_blank" rel="noopener noreferrer">
+        EXPLORAR DOCUMENTÁRIOS  →
+    </a>
+</div>
+    </main>
+    <section class="importancia">
+        <h2>A memória através dos documentários</h2>
+        <p>
+            Os documentários históricos contribuem para preservar a memória de acontecimentos reais. Por meio de registros, entrevistas, fotografias e pesquisas, ajudam a compreender diferentes perspectivas e a conhecer as transformações que marcaram a sociedade.
+        </p>
+    </section>
+    <div class="voltar">
+        <a href="index.html">← VOLTAR AO INÍCIO</a>
+    </div>
+    <footer>
+        HISTÓRIA EM FOCO © 2026 | MEMÓRIA E CONHECIMENTO
+    </footer>
+</body>
+</html>

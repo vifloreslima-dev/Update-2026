@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>História em Foco</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #000000;
+            color: #eee5d8;
+            font-family: Arial, sans-serif;
+        }
+        nav {
+            height: 75px;
+            padding: 0 7%;
+            background-color: #171512;
+            border-bottom: 1px solid #51402d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .logo {
+            color: #d2aa75;
+            font-family: Georgia, serif;
+            font-size: 24px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+        nav div {
+            display: flex;
+            gap: 30px;
+        }
+        nav a {
+            color: #e7dfd2;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        nav a:hover,
+        nav a.atual {
+            color: #d2aa75;
+        }
+        .hero {
+            min-height: 590px;
+            background:
+                linear-gradient(90deg, rgba(15,13,11,0.95), rgba(15,13,11,0.55), rgba(15,13,11,0.15)),
+                linear-gradient(0deg, #171512, transparent 45%),
+                url("dada.png");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 70px 9%;
+        }
+        .hero-conteudo {
+            max-width: 700px;
+        }
+        .etiqueta {
+            color: #d2aa75;
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(42px, 6vw, 75px);
+            line-height: 1.08;
+            color: #f2eadf;
+            margin-bottom: 22px;
+        }
+        .hero h1 span {
+            color: #d2aa75;
+        }
+        .hero p {
+            color: #d3c8b8;
+            line-height: 1.9;
+            font-size: 17px;
+            max-width: 570px;
+            margin-bottom: 30px;
+        }
+        .botao {
+            display: inline-block;
+            background-color: #a67a4f;
+            color: #171512;
+            padding: 15px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .botao:hover {
+            background-color: #e1c29a;
+            transform: translateY(-3px);
+        }
+        .introducao {
+            text-align: center;
+            padding: 65px 20px 35px;
+        }
+        .introducao small {
+            color: #c49b69;
+            letter-spacing: 4px;
+            font-size: 11px;
+        }
+        .introducao h2 {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            margin: 15px 0;
+            color: #eee5d8;
+        }
+        .introducao p {
+            max-width: 750px;
+            margin: auto;
+            color: #aaa093;
+            line-height: 1.9;
+        }
+        .destaques {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            padding: 30px 8% 75px;
+        }
+        .destaque {
+            position: relative;
+            min-height: 350px;
+            overflow: hidden;
+            background-color: #302820;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: flex-end;
+        }
+        .destaque img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+            filter: brightness(0.6) sepia(0.2);
+        }
+        .destaque:hover img {
+            transform: scale(1.07);
+            filter: brightness(0.8);
+        }
+        .destaque::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.95));
+        }
+        .destaque-texto {
+            position: relative;
+            z-index: 1;
+            padding: 30px;
+        }
+        .destaque-texto small {
+            color: #d2aa75;
+            letter-spacing: 3px;
+            font-size: 11px;
+        }
+        .destaque-texto h3 {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            margin: 12px 0;
+        }
+        .destaque-texto p {
+            color: #d0c5b7;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+        .frase {
+            padding: 65px 20px;
+            text-align: center;
+            background-color: #24201a;
+            border-top: 1px solid #51402d;
+            border-bottom: 1px solid #51402d;
+        }
+        .frase h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            color: #d2aa75;
+            font-style: italic;
+        }
+        .frase p {
+            color: #aaa093;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .sobre {
+            padding: 65px 10%;
+            text-align: center;
+        }
+        .sobre h2 {
+            color: #d2aa75;
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+        .sobre p {
+            max-width: 850px;
+            margin: auto;
+            color: #aaa093;
+            line-height: 1.9;
+        }
+        footer {
+            background-color: #100f0d;
+            border-top: 1px solid #51402d;
+            text-align: center;
+            padding: 25px;
+            color: #938778;
+            font-size: 13px;
+        }
+        @media (max-width: 700px) {
+            nav {
+                height: auto;
+                padding: 20px;
+                flex-direction: column;
+                gap: 18px;
+            }
+            nav div {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav a {
+                font-size: 12px;
+            }
+            .hero {
+                min-height: 530px;
+                padding: 55px 7%;
+            }
+            .hero p {
+                font-size: 15px;
+            }
+            .introducao h2 {
+                font-size: 29px;
+            }
+            .destaques {
+                grid-template-columns: 1fr;
+                padding: 20px 6% 50px;
+            }
+            .destaque {
+                min-height: 300px;
+            }
+            .frase h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">HISTÓRIA EM FOCO</div>
+        <div>
+            <a href="index.html" class="atual">INÍCIO</a>
+            <a href="historia.html">GUERRAS</a>
+            <a href="documentarios.html">DOCUMENTÁRIOS</a>
+        </div>
+    </nav>
+    <header class="hero">
+        <div class="hero-conteudo">
+            <div class="etiqueta">
+                ARQUIVOS HISTÓRICOS • MEMÓRIA • CONFLITOS
+            </div>
+            <h1>
+                O passado que <span>transformou</span> o mundo.
+            </h1>
+            <p>
+                Guerras, decisões e acontecimentos que marcaram gerações. Uma viagem pela história para compreender os conflitos que ajudaram a construir o mundo atual.
+            </p>
+            <a href="historia.html" class="botao">
+                EXPLORAR A HISTÓRIA →
+            </a>
+        </div>
+    </header>
+    <section class="introducao">
+        <small>CONHEÇA NOSSO ACERVO</small>
+        <h2>Histórias que não podem ser esquecidas</h2>
+        <p>
+            Cada acontecimento histórico carrega histórias, transformações e consequências. Explore os conflitos da humanidade e conheça documentários que ajudam a preservar a memória desses acontecimentos.
+        </p>
+    </section>
+
+    <main class="destaques">
+        <a href="historia.html" class="destaque">
+            <img src="hihi.png" alt="Imagem sobre a história das guerras">
+            <div class="destaque-texto">
+                <small>ACERVO HISTÓRICO / 01</small>
+                <h3>História das Guerras</h3>
+                <p>    
+    A História das Guerras estuda os conflitos que marcaram a humanidade,
+    apresentando suas causas, principais acontecimentos e consequências.
+    Ela permite compreender como esses conflitos transformaram sociedades,
+    países e o mundo ao longo do tempo.
+
+                </p>
+            </div>
+        </a>
+        <a href="documentarios.html" class="destaque">
+            <img src="dodo.png" alt="Imagem sobre documentários históricos">
+            <div class="destaque-texto">
+                <small>ACERVO AUDIOVISUAL / 02</small>
+                <h3>Documentários</h3>
+                <p>
+                  Documentários são produções audiovisuais que apresentam fatos,
+    histórias e acontecimentos reais. Utilizam imagens, entrevistas,
+    relatos e pesquisas para informar, investigar e mostrar diferentes
+    perspectivas sobre determinado assunto.
+                </p>
+            </div>
+        </a>
+    </main>
+    <section class="frase">
+        <h2>"Conhecer o passado é compreender o presente."</h2>
+        <p>HISTÓRIA EM FOCO — UMA JORNADA PELA MEMÓRIA DA HUMANIDADE</p>
+    </section>
+    <section class="sobre" id="sobre">
+        <h2>Sobre o projeto</h2>
+        <p>
+            O História em Foco foi desenvolvido para apresentar acontecimentos históricos, principalmente conflitos que marcaram a humanidade. O projeto reúne informações sobre guerras e documentários, buscando tornar oconhecimento histórico mais acessível e interessante.
+        </p>
+    </section>
+    <footer>
+        HISTÓRIA EM FOCO © 2026 | MEMÓRIA E CONHECIMENTO
+    </footer>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>História das Guerras | História em Foco</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #171512;
+            color: #eee5d8;
+            font-family: Arial, sans-serif;
+        }
+
+
+        nav {
+            padding: 20px 7%;
+            background-color: #171512;
+            border-bottom: 1px solid #51402d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #d2aa75;
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav div {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            color: #e7dfd2;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.atual {
+            color: #d2aa75;
+        }
+
+
+        .cabecalho {
+            padding: 80px 8%;
+            background:
+                linear-gradient(90deg, rgba(15, 13, 11, 0.95), rgba(15, 13, 11, 0.5)),
+                linear-gradient(0deg, #171512, transparent),
+                url("lupi.png");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .cabecalho small {
+            color: #d2aa75;
+            letter-spacing: 4px;
+            font-size: 12px;
+        }
+
+        .cabecalho h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(40px, 6vw, 65px);
+            margin: 20px 0;
+        }
+
+        .cabecalho p {
+            max-width: 720px;
+            color: #d0c5b7;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+
+        .titulo-secao {
+            padding: 55px 8% 15px;
+        }
+
+        .titulo-secao small {
+            color: #c49b69;
+            letter-spacing: 3px;
+            font-size: 11px;
+        }
+
+        .titulo-secao h2 {
+            color: #eee5d8;
+            font-family: Georgia, serif;
+            font-size: 32px;
+            margin-top: 12px;
+        }
+
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            padding: 30px 8% 70px;
+        }
+
+        .card {
+            background-color: #24201a;
+            border: 1px solid #493b2b;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: #c49b69;
+            transform: translateY(-5px);
+        }
+
+        .imagem {
+            height: 260px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .imagem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(20%) brightness(0.75);
+            transition: 0.5s;
+        }
+
+        .card:hover .imagem img {
+            transform: scale(1.05);
+            filter: sepia(0%) brightness(0.95);
+        }
+
+        .numero {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background-color: #b58a5d;
+            color: #171512;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .card-conteudo {
+            padding: 27px;
+        }
+
+        .data {
+            color: #c49b69;
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .card h2 {
+            color: #f0e7db;
+            font-family: Georgia, serif;
+            font-size: 27px;
+            margin: 12px 0 18px;
+        }
+
+        .contexto {
+            color: #bcb1a2;
+            font-size: 15px;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .informacao {
+            border-top: 1px solid #493b2b;
+            padding-top: 17px;
+            margin-top: 17px;
+        }
+
+        .informacao h3 {
+            color: #d2aa75;
+            font-family: Georgia, serif;
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .informacao p {
+            color: #bcb1a2;
+            font-size: 14px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+
+        .linha-tempo {
+            background-color: #24201a;
+            padding: 55px 8%;
+            border-top: 1px solid #493b2b;
+            border-bottom: 1px solid #493b2b;
+        }
+
+        .linha-tempo h2 {
+            color: #d2aa75;
+            font-family: Georgia, serif;
+            font-size: 30px;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .eventos {
+            max-width: 750px;
+            margin: auto;
+            border-left: 2px solid #a67a4f;
+            padding-left: 25px;
+        }
+
+        .evento {
+            margin-bottom: 25px;
+        }
+
+        .evento strong {
+            color: #d2aa75;
+            font-size: 17px;
+        }
+
+        .evento p {
+            color: #bcb1a2;
+            margin-top: 6px;
+            line-height: 1.6;
+        }
+
+
+        .voltar {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .voltar a {
+            display: inline-block;
+            padding: 14px 25px;
+            background-color: #a67a4f;
+            color: #171512;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .voltar a:hover {
+            background-color: #e1c29a;
+        }
+
+        footer {
+            background-color: #100f0d;
+            border-top: 1px solid #51402d;
+            text-align: center;
+            padding: 25px;
+            color: #938778;
+            font-size: 13px;
+        }
+
+
+        @media (max-width: 850px) {
+            .cards {
+                grid-template-columns: 1fr;
+                padding-left: 6%;
+                padding-right: 6%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                justify-content: center;
+                gap: 18px;
+            }
+
+            nav div {
+                gap: 13px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .cabecalho {
+                padding: 65px 7%;
+            }
+
+            .card h2 {
+                font-size: 24px;
+            }
+
+            .imagem {
+                height: 210px;
+            }
+        }
+        .botao-google {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    padding: 30px 0;
+}
+
+.botao-google a {
+    background-color: #a67a4f;
+    color: #171512;
+    padding: 15px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-google a:hover {
+    background-color: #e1c29a;
+    transform: translateY(-3px);
+}
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">HISTÓRIA EM FOCO</div>
+        <div>
+            <a href="index.html">INÍCIO</a>
+            <a href="historia.html" class="atual">GUERRAS</a>
+            <a href="documentarios.html">DOCUMENTÁRIOS</a>
+        </div>
+    </nav>
+    <header class="cabecalho">
+        <small>ARQUIVO HISTÓRICO / COLEÇÃO 01</small>
+        <h1>História das Guerras</h1>
+        <p>
+            Conflitos que mudaram fronteiras, transformaram sociedades
+            e influenciaram o rumo da humanidade. Conheça os contextos,
+            as causas e os acontecimentos que marcaram diferentes
+            períodos da história.
+        </p>
+    </header>
+    <section class="titulo-secao">
+        <small>REGISTROS DA HISTÓRIA</small>
+        <h2>Grandes conflitos da humanidade</h2>
+    </section>
+    <main class="cards">
+        <section class="card">
+            <div class="imagem">
+                <img src="gg1.png" alt="Primeira Guerra Mundial">
+                <span class="numero">01</span>
+            </div>
+            <div class="card-conteudo">
+                <span class="data">1914 — 1918</span>
+                <h2>Primeira Guerra Mundial</h2>
+                <p class="contexto">
+                    A Primeira Guerra Mundial foi um conflito
+                    internacional que envolveu diversas potências
+                    e teve grande impacto na organização política
+                    e social do século XX.
+                </p>
+                <div class="informacao">
+                    <h3>Contexto e causas</h3>
+                    <p>
+                        As disputas imperialistas, o nacionalismo,
+                        a corrida armamentista e as alianças militares
+                        aumentaram as tensões na Europa. O assassinato
+                        do arquiduque Francisco Ferdinando, em 1914,
+                        desencadeou o conflito.
+                    </p>
+                </div>
+                <div class="informacao">
+                    <h3>Acontecimentos importantes</h3>
+                    <p>
+                        A guerra ficou marcada pelas trincheiras,
+                        por novas tecnologias militares e pela entrada
+                        dos Estados Unidos em 1917, ao lado dos Aliados.
+                    </p>
+                </div>
+                <div class="informacao">
+                    <h3>Consequências</h3>
+                    <p>O conflito terminou em 1918, provocando milhõesde mortes, a queda de impérios e mudanças  territoriais. O Tratado de Versalhes foi assinado em 1919. </p>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <div class="imagem">
+                <img src="2gg.png" alt="Segunda Guerra Mundial">
+                <span class="numero">02</span>
+            </div>
+            <div class="card-conteudo">
+                <span class="data">1939 — 1945</span>
+                <h2>Segunda Guerra Mundial</h2>
+                <p class="contexto">  A Segunda Guerra Mundial foi um conflito de  proporções globais, envolvendo países da Europa,Ásia, África e América. Seus impactos alteraramprofundamente a história contemporânea.
+                </p>
+                <div class="informacao">
+                    <h3>Contexto e causas</h3>
+                    <p>   do nazismo e do fascismo, o expansionismo territorial e as tendeixadas pela Primeira Guerra contribuír para o conflito. A invasão da Polônia pela Alemanha, em 1939, iniciou a guerra na Europa.</p>
+                </div>
+                <div class="informacao">
+                    <h3>Acontecimentos importantes</h3>
+                    <p> Entre os acontecimentos estão o Holocausto o ataque a Pearl Harbor, a entrada dos Estados Unidos na guerra e o desembarqdos Aliados na Normandia, em 1944  </p>
+                </div>
+                <div class="informacao">
+                    <h3>Consequências</h3>
+                    <p>O conflito terminou em 1945, deixand milhões de mortos e grandes destruiçõe Também levou à   criação da ONU e ao início da Guerra Fria.   </p>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <div class="imagem">
+                <img src="flofo.png" alt="Guerra Civil Americana">
+                <span class="numero">03</span>
+            </div>
+            <div class="card-conteudo">
+                <span class="data">1861 — 1865</span>
+                <h2>Guerra Civil Americana</h2>
+                <p class="contexto"> A Guerra Civil Americana aconteceu nos Estados Unidos e colocou os estados do Norte do Sul em lados opostos, em um conflito que marcou  a história do país. </p>
+                <div class="informacao">
+                    <h3>Contexto e causas</h3>
+                    <p> A principal questão era a escravidão e suexpansão para novos territórios. Também existiamdiferenças econômicas e políticas entre as regiões.
+                    </p>
+                </div>
+                <div class="informacao">
+                    <h3>Acontecimentos importantes</h3>
+                    <p> Os estados do Sul se separaram da União e formaram os Estados Confederados. O presidente Abraham Lincoln liderou o Norte durante o conflito. </p>
+                </div>
+                <div class="informacao">
+                    <h3>Consequências</h3>
+                    <p> A vitória do Norte preservou a união do país. A escravidão foi abolida em 1865,mas a população negra continuou enfrentando desigualdade e discriminação  </p>
+                </div>
+            </div>
+        </section>
+        <section class="card">
+            <div class="imagem">
+                <img src="fria.png" alt="Guerra Fria">
+                <span class="numero">04</span>
+            </div>
+            <div class="card-conteudo">
+                <span class="data">1947 — 1991</span>
+                <h2>Guerra Fria</h2>
+                <p class="contexto">  A Guerra Fria foi um período de rivalidade política, econômica, tecnológica e ideológica  entre os Estados Unidos e a União Soviética, após a Segunda Guerra Mundial.   </p>
+                <div class="informacao">
+                    <h3>Contexto e causas</h3>
+                    <p> A disputa envolvia dois modelos políticos e econômicos: o capitalismo, liderado pelos Estados Unidos, e o socialismo soviético.  </p>
+                </div>
+                <div class="informacao">
+                    <h3>Acontecimentos importantes</h3>
+                    <p> O período foi marcado pela corrida espacial, pela corrida armamentista, pela construçãodo Muro  de Berlim e por conflitos indiretos como as guerras da Coreia e do Vietnã. </p>
+                </div>
+                <div class="informacao">
+                    <h3>Consequências</h3>
+                    <p> O período terminou em 1991, com a dissolução da União Soviética. O acontecimento modificouo  equilíbrio político mundial. </p>
+                </div>
+            </div>
+        </section>
+      <div class="botao-google">
+    <a href="https://www.google.com/search?q=historia+das+guerras+do+mundo+explicacao"
+       target="_blank"
+       rel="noopener noreferrer">
+        EXPLORAR A HISTÓRIA DAS GUERRAS →
+    </a>
+</div>
+    </main>
+    <section class="linha-tempo">
+        <h2>Linha do Tempo Histórica</h2>
+        <div class="eventos">
+            <div class="evento">
+                <strong>1861 — 1865</strong>
+                <p>Guerra Civil Americana.</p>
+            </div>
+            <div class="evento">
+                <strong>1914 — 1918</strong>
+                <p>Primeira Guerra Mundial.</p>
+            </div>
+            <div class="evento">
+                <strong>1939 — 1945</strong>
+                <p>Segunda Guerra Mundial.</p>
+            </div>
+            <div class="evento">
+                <strong>1947 — 1991</strong>
+                <p>Período da Guerra Fria.</p>
+            </div>
+        </div>
+    </section>
+    <div class="voltar"> <a href="index.html">← VOLTAR AO INÍCIO</a>
+    </div>
+    <footer>
+        HISTÓRIA EM FOCO © 2026 | MEMÓRIA E CONHECIMENTO
+    </footer>
+</body>
+</html>
